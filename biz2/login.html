@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FinanceAI Pro — Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="auth-body">
+
+  <div class="auth-bg">
+    <canvas id="particleCanvas"></canvas>
+    <div class="grid-overlay"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
+
+  <div class="auth-container">
+
+    <div class="auth-card">
+      <div class="auth-logo">
+        <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#00f5d4"/>
+              <stop offset="100%" stop-color="#7c3aed"/>
+            </linearGradient>
+          </defs>
+          <polygon points="24,3 45,13 45,35 24,45 3,35 3,13" fill="none" stroke="url(#lg)" stroke-width="2.2"/>
+          <polygon points="24,11 37,18 37,30 24,37 11,30 11,18" fill="url(#lg)" opacity="0.12"/>
+          <polyline points="14,25 19,18 24,25 34,14" fill="none" stroke="url(#lg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="34" cy="14" r="3" fill="#00f5d4"/>
+        </svg>
+        <div>
+          <div class="logo-name">FinanceAI Pro</div>
+          <div class="logo-sub">Personal Money Intelligence</div>
+        </div>
+      </div>
+
+      <h1 class="auth-title">Take control of your money</h1>
+      <p class="auth-subtitle">Your data stays on your device — 100% private.</p>
+
+      <form id="loginForm" novalidate>
+
+        <div class="field-group">
+          <label class="field-label">Your Name</label>
+          <div class="field-wrap" id="nameWrap">
+            <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="text" id="nameInput" class="field-input" placeholder="e.g. Alex Morgan" autocomplete="name"/>
+          </div>
+          <span class="field-error" id="nameError"></span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Your Role</label>
+          <div class="field-wrap">
+            <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+            <select id="roleInput" class="field-input field-select">
+              <option value="">Select your role…</option>
+              <option>Portfolio Manager</option>
+              <option>Risk Analyst</option>
+              <option>Wealth Advisor</option>
+              <option>CFO / Treasurer</option>
+              <option>Accountant</option>
+              <option>Financial Planner</option>
+              <option>Investment Banker</option>
+              <option>Individual Investor</option>
+              <option>Business Owner</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Monthly Net Income (after tax)</label>
+          <div class="field-wrap" id="incomeWrap">
+            <span class="field-icon currency-symbol" id="currencySymbol">$</span>
+            <input type="number" id="incomeInput" class="field-input" placeholder="e.g. 6500" min="0" step="100"/>
+          </div>
+          <span class="field-error" id="incomeError"></span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Currency</label>
+          <div class="field-wrap">
+            <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+            <select id="currencyInput" class="field-input field-select">
+              <option value="USD" data-sym="$">USD — US Dollar ($)</option>
+              <option value="EUR" data-sym="€">EUR — Euro (€)</option>
+              <option value="GBP" data-sym="£">GBP — British Pound (£)</option>
+              <option value="JPY" data-sym="¥">JPY — Japanese Yen (¥)</option>
+              <option value="CAD" data-sym="CA$">CAD — Canadian Dollar (CA$)</option>
+              <option value="AUD" data-sym="A$">AUD — Australian Dollar (A$)</option>
+              <option value="ZAR" data-sym="R">ZAR — South African Rand (R)</option>
+              <option value="NGN" data-sym="₦">NGN — Nigerian Naira (₦)</option>
+              <option value="INR" data-sym="₹">INR — Indian Rupee (₹)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="login-btn" id="loginBtn">
+          <span id="btnText">Create My Dashboard</span>
+          <div id="btnSpinner" class="btn-spinner" style="display:none"></div>
+          <svg id="btnArrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+
+        <div id="existingUserBlock" style="display:none;margin-top:16px">
+          <div class="auth-divider"><span>OR</span></div>
+          <button type="button" id="loadExistingBtn" class="load-existing-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+            Continue as <strong id="existingName">User</strong>
+          </button>
+        </div>
+      </form>
+
+      <p class="auth-footer">🔒 All data stored locally in your browser. Nothing sent to any server.</p>
+    </div>
+
+    <div class="auth-preview">
+      <div class="preview-header">
+        <div class="preview-live-dot"></div>
+        <span style="font-size:11px;font-weight:600;color:var(--accent);letter-spacing:1px;text-transform:uppercase">What you unlock</span>
+      </div>
+
+      <div class="preview-features-big">
+        <div class="pfeat">
+          <div class="pfeat-icon" style="--c:#00f5d4">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <div>
+            <div class="pfeat-title">Live Budget Dashboard</div>
+            <div class="pfeat-desc">Track income vs expenses in real time</div>
+          </div>
+        </div>
+        <div class="pfeat">
+          <div class="pfeat-icon" style="--c:#7c3aed">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div>
+            <div class="pfeat-title">AI Money Advisor</div>
+            <div class="pfeat-desc">Personalised tips based on your real data</div>
+          </div>
+        </div>
+        <div class="pfeat">
+          <div class="pfeat-icon" style="--c:#f59e0b">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div>
+            <div class="pfeat-title">Spending Analytics</div>
+            <div class="pfeat-desc">Visual charts of every dollar you spend</div>
+          </div>
+        </div>
+        <div class="pfeat">
+          <div class="pfeat-icon" style="--c:#10b981">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div>
+            <div class="pfeat-title">Savings Goal Tracker</div>
+            <div class="pfeat-desc">Set targets, watch AI project your timeline</div>
+          </div>
+        </div>
+        <div class="pfeat">
+          <div class="pfeat-icon" style="--c:#ef4444">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div>
+            <div class="pfeat-title">Overspend Alerts</div>
+            <div class="pfeat-desc">Instant AI warnings before you blow the budget</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-privacy">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Private &amp; offline — no accounts, no servers
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FinanceAI Pro — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="app-body">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <svg width="30" height="30" viewBox="0 0 48 48" fill="none">
+        <defs>
+          <linearGradient id="slg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#00f5d4"/>
+            <stop offset="100%" stop-color="#7c3aed"/>
+          </linearGradient>
+        </defs>
+        <polygon points="24,3 45,13 45,35 24,45 3,35 3,13" fill="none" stroke="url(#slg)" stroke-width="2.5"/>
+        <polyline points="14,25 19,18 24,25 34,14" fill="none" stroke="url(#slg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="34" cy="14" r="3" fill="#00f5d4"/>
+      </svg>
+      <div>
+        <div class="brand-name">FinanceAI</div>
+        <div class="brand-tag">PRO</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="nav-item active" data-page="dashboard" href="#">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+        <div class="nav-indicator"></div>
+      </a>
+      <a class="nav-item" data-page="budget" href="#">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        <span>Budget</span>
+      </a>
+      <a class="nav-item" data-page="transactions" href="#">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+        <span>Transactions</span>
+      </a>
+      <a class="nav-item" data-page="goals" href="#">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span>Savings Goals</span>
+      </a>
+      <a class="nav-item" data-page="analytics" href="#">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        <span>Analytics</span>
+      </a>
+      <a class="nav-item" data-page="advisor" href="#">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <span>AI Advisor</span>
+        <span class="nav-badge ai-badge" id="advisorBadge">!</span>
+      </a>
+      <a class="nav-item" data-page="settings" href="#">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="ai-status-bar">
+        <div class="ai-pulse"></div>
+        <div>
+          <div class="ai-status-label">AI Engine Active</div>
+          <div class="ai-status-sub" id="sideAIStatus">Monitoring your finances</div>
+        </div>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar-sm" id="sideAvatar">A</div>
+        <div class="user-meta-sm">
+          <div class="user-name-sm" id="sideUserName">User</div>
+          <div class="user-role-sm" id="sideUserRole">Financial Professional</div>
+        </div>
+        <a href="login.html" class="logout-btn" title="Sign out">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="app-main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburger">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div>
+          <h1 class="page-title" id="pageTitle">Dashboard</h1>
+          <div class="breadcrumb" id="pageBreadcrumb">Overview</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="ai-ticker" id="aiTicker">
+          <div class="ticker-dot"></div>
+          <span class="ticker-label">AI:</span>
+          <span class="ticker-text" id="tickerText">Analysing your finances…</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn add-quick-btn" id="quickAddBtn" title="Quick add transaction">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="topbar-avatar" id="topAvatar">A</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Pages -->
+    <div class="page-content">
+
+      <!-- ══ DASHBOARD ══ -->
+      <div class="page active" id="page-dashboard">
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="dash-grid">
+          <div class="card span2">
+            <div class="card-header">
+              <h3 class="card-title">Budget Overview</h3>
+              <span class="card-month" id="budgetMonth"></span>
+            </div>
+            <div id="budgetBars"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Spending by Category</h3>
+            </div>
+            <svg id="spendDonut" viewBox="0 0 220 160" style="width:100%"></svg>
+            <div id="spendLegend" style="margin-top:8px"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Recent Transactions</h3>
+              <button class="text-btn" data-page="transactions">See all</button>
+            </div>
+            <div id="recentTxList"></div>
+          </div>
+          <div class="card ai-card span2">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" style="margin-right:6px;vertical-align:middle"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                AI Financial Insights
+              </h3>
+              <div class="live-badge">● LIVE</div>
+            </div>
+            <div id="aiInsightsList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ BUDGET ══ -->
+      <div class="page" id="page-budget">
+        <div class="budget-layout">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Monthly Budget Limits</h3>
+              <button class="add-btn" id="addCategoryBtn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add Category
+              </button>
+            </div>
+            <div id="budgetCategoryList"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Income Summary</h3></div>
+            <div id="incomeSummary"></div>
+            <div style="margin-top:20px">
+              <div class="card-header" style="margin-bottom:0"><h3 class="card-title">Add Extra Income</h3></div>
+              <div class="inline-form" id="extraIncomeForm">
+                <input type="text" class="fi-input" id="extraIncomeDesc" placeholder="e.g. Freelance, Dividend"/>
+                <input type="number" class="fi-input" id="extraIncomeAmt" placeholder="Amount"/>
+                <button class="fi-btn" id="addExtraIncomeBtn">Add</button>
+              </div>
+              <div id="extraIncomeList" style="margin-top:12px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ TRANSACTIONS ══ -->
+      <div class="page" id="page-transactions">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">All Transactions</h3>
+            <button class="add-btn" id="openAddTxBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Transaction
+            </button>
+          </div>
+          <div class="tx-filters">
+            <input type="text" class="filter-input" id="txSearch" placeholder="Search transactions…"/>
+            <select class="filter-select" id="txCatFilter"><option value="">All Categories</option></select>
+            <select class="filter-select" id="txTypeFilter">
+              <option value="">All Types</option>
+              <option value="expense">Expenses</option>
+              <option value="income">Income</option>
+            </select>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Type</th><th>Amount</th><th></th></tr></thead>
+              <tbody id="txTableBody"></tbody>
+            </table>
+          </div>
+          <div id="txEmpty" class="empty-state" style="display:none">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="1.5" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            <p>No transactions yet. Add your first one!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ GOALS ══ -->
+      <div class="page" id="page-goals">
+        <div class="goals-layout">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Savings Goals</h3>
+              <button class="add-btn" id="addGoalBtn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                New Goal
+              </button>
+            </div>
+            <div id="goalsList"></div>
+            <div id="goalsEmpty" class="empty-state" style="display:none">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="1.5" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <p>No savings goals yet. Create one to start!</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">AI Savings Projection</h3></div>
+            <div id="savingsProjection"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ ANALYTICS ══ -->
+      <div class="page" id="page-analytics">
+        <div class="analytics-grid">
+          <div class="card span2">
+            <div class="card-header">
+              <h3 class="card-title">Monthly Spending Trend</h3>
+            </div>
+            <svg id="trendChart" viewBox="0 0 700 160" style="width:100%;display:block"></svg>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Top Spending Categories</h3></div>
+            <div id="topCategories"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Income vs Expenses</h3></div>
+            <svg id="incomeVsExp" viewBox="0 0 300 160" style="width:100%;display:block"></svg>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Savings Rate History</h3></div>
+            <svg id="savingsRateChart" viewBox="0 0 300 120" style="width:100%;display:block"></svg>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Budget Health Score</h3></div>
+            <div id="healthScorePanel"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ AI ADVISOR ══ -->
+      <div class="page" id="page-advisor">
+        <div class="advisor-layout">
+          <div class="card advisor-chat-card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <div class="ai-pulse-sm"></div>
+                AI Financial Advisor
+              </h3>
+              <div class="live-badge">● LIVE</div>
+            </div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input-wrap">
+              <input type="text" class="chat-input" id="chatInput" placeholder="Ask your AI advisor anything about your finances…"/>
+              <button class="chat-send" id="chatSend">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+            <div class="quick-questions" id="quickQuestions"></div>
+          </div>
+          <div class="advisor-sidebar">
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">Financial Health</h3></div>
+              <div id="financialHealthPanel"></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3 class="card-title">AI Recommendations</h3></div>
+              <div id="aiRecommendations"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ SETTINGS ══ -->
+      <div class="page" id="page-settings">
+        <div class="settings-grid">
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Profile & Income</h3></div>
+            <div class="settings-form" id="profileForm"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Data Management</h3></div>
+            <div class="data-mgmt" id="dataMgmt"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ MODALS ══ -->
+
+  <!-- Add Transaction Modal -->
+  <div class="modal-overlay" id="txModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="txModalTitle">Add Transaction</h3>
+        <button class="modal-close" id="closeTxModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-field">
+          <label>Type</label>
+          <div class="type-toggle">
+            <button type="button" class="type-btn active" data-type="expense">Expense</button>
+            <button type="button" class="type-btn" data-type="income">Income</button>
+          </div>
+        </div>
+        <div class="modal-field">
+          <label>Description</label>
+          <input type="text" class="modal-input" id="txDesc" placeholder="e.g. Grocery shopping"/>
+        </div>
+        <div class="modal-field">
+          <label>Amount (<span id="txCurrSym">$</span>)</label>
+          <input type="number" class="modal-input" id="txAmount" placeholder="0.00" min="0" step="0.01"/>
+        </div>
+        <div class="modal-field" id="txCatField">
+          <label>Category</label>
+          <select class="modal-input" id="txCategory"></select>
+        </div>
+        <div class="modal-field">
+          <label>Date</label>
+          <input type="date" class="modal-input" id="txDate"/>
+        </div>
+        <div class="modal-field">
+          <label>Notes (optional)</label>
+          <input type="text" class="modal-input" id="txNotes" placeholder="Any extra details…"/>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-cancel" id="cancelTxModal">Cancel</button>
+        <button class="modal-save" id="saveTxBtn">Save Transaction</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Category Modal -->
+  <div class="modal-overlay" id="catModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Add Budget Category</h3>
+        <button class="modal-close" id="closeCatModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-field">
+          <label>Category Name</label>
+          <input type="text" class="modal-input" id="catName" placeholder="e.g. Groceries"/>
+        </div>
+        <div class="modal-field">
+          <label>Monthly Budget Limit (<span class="curr-sym">$</span>)</label>
+          <input type="number" class="modal-input" id="catLimit" placeholder="e.g. 500" min="0"/>
+        </div>
+        <div class="modal-field">
+          <label>Icon / Emoji</label>
+          <div class="emoji-grid" id="emojiGrid"></div>
+        </div>
+        <div class="modal-field">
+          <label>Color</label>
+          <div class="color-grid" id="colorGrid"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-cancel" id="cancelCatModal">Cancel</button>
+        <button class="modal-save" id="saveCatBtn">Save Category</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Goal Modal -->
+  <div class="modal-overlay" id="goalModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">New Savings Goal</h3>
+        <button class="modal-close" id="closeGoalModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-field">
+          <label>Goal Name</label>
+          <input type="text" class="modal-input" id="goalName" placeholder="e.g. Emergency Fund, Vacation"/>
+        </div>
+        <div class="modal-field">
+          <label>Target Amount (<span class="curr-sym">$</span>)</label>
+          <input type="number" class="modal-input" id="goalTarget" placeholder="e.g. 10000" min="0"/>
+        </div>
+        <div class="modal-field">
+          <label>Current Saved (<span class="curr-sym">$</span>)</label>
+          <input type="number" class="modal-input" id="goalCurrent" placeholder="0" min="0"/>
+        </div>
+        <div class="modal-field">
+          <label>Monthly Contribution (<span class="curr-sym">$</span>)</label>
+          <input type="number" class="modal-input" id="goalMonthly" placeholder="e.g. 500" min="0"/>
+        </div>
+        <div class="modal-field">
+          <label>Target Date (optional)</label>
+          <input type="date" class="modal-input" id="goalDate"/>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-cancel" id="cancelGoalModal">Cancel</button>
+        <button class="modal-save" id="saveGoalBtn">Create Goal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
